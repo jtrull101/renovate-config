@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared dependency-update policy for every repo (extend local>jtrull101/agentic-config:renovate-policy). Renovate replaces Dependabot: a week's cooldown, minor and patch updates squash-merged by Renovate once every check passes, majors behind dashboard approval; jtrull101 assigned and asked to review every PR that needs a person (automerge PRs only when their checks fail).",
+  "extends": [
+    "config:recommended"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": false,
+  "assignees": [
+    "jtrull101"
+  ],
+  "reviewers": [
+    "jtrull101"
+  ],
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Minor, patch, digest and pin updates merge themselves once CI passes; majors never do.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    }
+  ]
+}
